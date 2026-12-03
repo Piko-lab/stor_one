@@ -294,6 +294,23 @@
     SO.render();
     window.addEventListener('hashchange', SO.render);
 
+    /* The catalogue MCC published to GitHub loads first (that is what the live
+       site serves), then a reachable MCC API wins while developing locally. */
+    if (SO.sync && SO.sync.pullPublished) {
+      SO.sync.pullPublished(function (published) {
+        if (published) SO.render();
+        if (SO.sync.pull) {
+          SO.sync.pull(function (updated) {
+            if (updated) SO.render();
+          });
+        }
+      });
+    } else if (SO.sync && SO.sync.pull) {
+      SO.sync.pull(function (updated) {
+        if (updated) SO.render();
+      });
+    }
+
     if (!SO.storageOk) {
       var warn = document.createElement('div');
       warn.className = 'storage-warn';

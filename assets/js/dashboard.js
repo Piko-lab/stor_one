@@ -24,6 +24,13 @@
   /* ------------------------------------------------------------- utilities */
   function ymd(ts) { return SO.dateTime(ts); }
 
+  function langSwitch() {
+    return '<div class="lang-switch" role="group" aria-label="Langue">' +
+      '<button type="button" class="lang-btn" data-lang="ar" aria-pressed="' + (SO.lang === 'ar') + '">AR</button>' +
+      '<button type="button" class="lang-btn" data-lang="fr" aria-pressed="' + (SO.lang === 'fr') + '">FR</button>' +
+    '</div>';
+  }
+
   function statusPill(status) {
     return '<span class="pill pill--' + status + '">' + SO.t(status) + '</span>';
   }
@@ -36,16 +43,19 @@
   function authView(mode) {
     var isRegister = mode === 'register';
     return '<div class="auth"><div class="auth-card">' +
-      '<div class="brand" style="margin-bottom:20px"><span class="brand-mark">S</span><span>STOR ONE</span></div>' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px">' +
+        '<div class="brand"><span class="brand-mark">S</span><span>' + SO.esc(SO.state.settings.storeName) + '</span></div>' +
+        langSwitch() +
+      '</div>' +
       '<h1>' + (isRegister ? SO.t('reg_title') : SO.t('login_title')) + '</h1>' +
       '<p>' + (isRegister ? SO.t('reg_sub') : SO.t('login_sub')) + '</p>' +
       '<form id="auth-form" novalidate>' +
         (isRegister ? '<div class="field" style="margin-bottom:12px"><label for="au-name">' + SO.t('f_name') + '</label><input id="au-name" name="name" required /></div>' : '') +
         '<div class="field" style="margin-bottom:12px"><label for="au-email">' + SO.t('email') + '</label>' +
           '<input id="au-email" name="email" type="email" autocomplete="username" required style="direction:ltr" /></div>' +
-        (isRegister ? '<div class="field" style="margin-bottom:12px"><label for="au-phone">' + SO.t('f_phone') + '</label><input id="au-phone" name="phone" inputmode="tel" /></div>' : '') +
+        (isRegister ? '<div class="field" style="margin-bottom:12px"><label for="au-phone">' + SO.t('f_phone') + '</label><input id="au-phone" name="phone" inputmode="tel" dir="ltr" /></div>' : '') +
         '<div class="field" style="margin-bottom:18px"><label for="au-pass">' + SO.t('password') + '</label>' +
-          '<input id="au-pass" name="password" type="password" autocomplete="' + (isRegister ? 'new-password' : 'current-password') + '" required /></div>' +
+          '<input id="au-pass" name="password" type="password" dir="ltr" autocomplete="' + (isRegister ? 'new-password' : 'current-password') + '" required /></div>' +
         '<button class="btn btn--block" type="submit">' + (isRegister ? SO.t('register') : SO.t('sign_in')) + '</button>' +
       '</form>' +
       '<div class="auth-foot">' +
@@ -128,7 +138,7 @@
       '<div class="dash-main">' +
         '<div class="dash-top">' +
           '<div><h1>' + title + '</h1>' + (subtitle ? '<div class="sub">' + subtitle + '</div>' : '') + '</div>' +
-          '<div class="actions">' + (actions || '') + '</div>' +
+          '<div class="actions">' + langSwitch() + (actions || '') + '</div>' +
         '</div>' +
         '<div class="dash-body">' + body + '</div>' +
       '</div>' +
@@ -783,7 +793,7 @@
             '<div class="field"><label for="uf-role">' + SO.t('f_role') + '</label>' +
               '<select id="uf-role" name="role">' + roles + '</select></div>' +
             '<div class="field full"><label for="uf-pass">' + SO.t('password') + '</label>' +
-              '<input id="uf-pass" name="password" type="password" autocomplete="new-password" placeholder="' + SO.t('pass_keep') + '" /></div>' +
+              '<input id="uf-pass" name="password" type="password" dir="ltr" autocomplete="new-password" placeholder="' + SO.t('pass_keep') + '" /></div>' +
           '</div>' +
           '<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px">' +
             '<button type="button" class="btn btn--ghost" data-action="close-overlay">' + SO.t('cancel') + '</button>' +

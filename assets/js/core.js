@@ -15,7 +15,7 @@
     nav_home: ['الرئيسية', 'Accueil'],
     nav_shop: ['المتجر', 'Boutique'],
     nav_contact: ['تواصل معنا', 'Contact'],
-    nav_login: ['دخول', 'Connexion'],
+    nav_login: ['دخول', 'Connect'],
     nav_dash: ['لوحتي', 'Mon espace'],
     cart: ['السلة', 'Panier'],
 
@@ -119,14 +119,14 @@
     login_sub: ['دخل لحسابك باش تشوف طلباتك ولا تدير المتجر', 'Connectez-vous pour gérer la boutique ou suivre vos commandes'],
     email: ['البريد الإلكتروني', 'E-mail'],
     password: ['كلمة السر', 'Mot de passe'],
-    sign_in: ['دخول', 'Se connecter'],
+    sign_in: ['دخول', 'Connect'],
     bad_creds: ['البريد ولا كلمة السر غالطة', 'E-mail ou mot de passe incorrect'],
     demo_title: ['حسابات تجريبية', 'Comptes de démo'],
     demo_admin: ['أدمين', 'Admin'],
     demo_client: ['كليان', 'Client'],
     fill: ['عمّر', 'Remplir'],
     create_acc: ['ما عندكش حساب؟ دير واحد', 'Pas de compte ? Créer un compte'],
-    have_acc: ['عندك حساب؟ دخل', 'Déjà un compte ? Se connecter'],
+    have_acc: ['عندك حساب؟ دخل', 'Déjà un compte ? Connect'],
     reg_title: ['حساب جديد', 'Créer un compte'],
     reg_sub: ['باش تتبع طلباتك بسهولة', 'Pour suivre vos commandes'],
     register: ['دير الحساب', 'Créer le compte'],
@@ -311,6 +311,18 @@
 
   SO.read = read;
   SO.write = write;
+
+  /* Some browsers block localStorage on file:// — the store still renders,
+     but nothing is saved and the dashboard looks like it "doesn't work". */
+  SO.storageOk = (function () {
+    try {
+      localStorage.setItem(PREFIX + '__probe', '1');
+      localStorage.removeItem(PREFIX + '__probe');
+      return true;
+    } catch (e) {
+      return false;
+    }
+  })();
 
   /* ----------------------------------------------------------- seed data */
   function seedSettings() {

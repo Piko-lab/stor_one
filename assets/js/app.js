@@ -293,6 +293,15 @@
     SO.cart.clean();
     SO.render();
     window.addEventListener('hashchange', SO.render);
+
+    if (!SO.storageOk) {
+      var warn = document.createElement('div');
+      warn.className = 'storage-warn';
+      warn.textContent = SO.lang === 'ar'
+        ? 'المتصفح حابس التخزين فهاد الصفحة: الحفظ واللوحة ما غاديش يخدمو. حلّ الموقع عبر سيرفر (http) ماشي بملف مباشر.'
+        : 'Stockage bloqué par le navigateur : rien ne sera enregistré. Ouvrez le site via un serveur (http), pas un fichier local.';
+      document.body.insertBefore(warn, document.body.firstChild);
+    }
   }
 
   if (document.readyState === 'loading') {

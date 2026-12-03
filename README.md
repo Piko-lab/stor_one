@@ -68,28 +68,28 @@ python -m http.server 5199
 
 ## 5. كيفاش تحطو فـ GitHub Pages / Mettre en ligne
 
+الموقع راه منشور فـ GitHub Pages / Le site est en ligne :
+
+```
+https://piko-lab.github.io/stor_one/
+```
+
+المستودع / Dépôt : `https://github.com/Piko-lab/stor_one`
+
+## كيفاش تنشر تعديل جديد / Publier une modification
+
 ```bash
 cd stor_one
-# إلا كانت git ما عندها هوية بعد:
-# git config --global user.name "Your Name"
-# git config --global user.email "you@example.com"
-git init -b main
 git add .
-git commit -m "STOR ONE store"
-git remote add origin https://github.com/blacki3team/test-host.git
-git push -u origin main
+git commit -m "Update STOR ONE store"
+git push
 ```
 
-من بعد فـ GitHub: **Settings → Pages → Build and deployment**
+غير `git push` وكافي — GitHub كيعاود ينشر الموقع وحدو من بعد شي دقيقة.
+
+إعدادات النشر / Réglages : **Settings → Pages → Build and deployment**
 - Source: `Deploy from a branch`
 - Branch: `main` · Folder: `/ (root)`
-- Save
-
-من بعد دقيقة تقريباً الرابط كيولي:
-
-```
-https://blacki3team.github.io/test-host/
-```
 
 ملاحظة: ملف `.nojekyll` موجود باش GitHub ما يعالجش الملفات بJekyll.
 
